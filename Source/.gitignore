@@ -1,0 +1,13 @@
+node_modules/
+*.log
+__pycache__/
+.venv/
+artifacts/
+.DS_Store
+/score.wav
+/Meridian.html
+/Meridian.glb
+/docs/bake.js
+/docs/export.js
+/docs/bake.html
+/docs/export.html

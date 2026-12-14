@@ -1,0 +1,1 @@
+For local playback from source, copy the included Meridian.mp4 into docs/ before starting the server.

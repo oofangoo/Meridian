@@ -1,0 +1,21 @@
+{
+  "name": "meridian",
+  "version": "1.0.0",
+  "description": "Interactive three-dimensional glass observatory",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=esm --outfile=docs/bundle.js --minify",
+    "start": "python3 -m http.server 3000 --bind 127.0.0.1 --directory docs",
+    "model": "esbuild src/export.js --bundle --format=esm --outfile=docs/export.js --minify && node -e \"require('node:fs').copyFileSync('tools/export.html','docs/export.html')\"",
+    "probes": "esbuild src/bake.js --bundle --format=esm --outfile=docs/bake.js --minify && node -e \"require('node:fs').copyFileSync('tools/bake.html','docs/bake.html')\"",
+    "test": "node --test tests/*.test.mjs",
+    "offline": "npm run build && python3 tools/offline.py"
+  },
+  "type": "module",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.25.11"
+  }
+}
