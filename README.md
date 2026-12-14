@@ -1,6 +1,6 @@
 # Meridian · The Glass Observatory
 
-[Explore in 3D](https://oofangoo.github.io/Meridian/) · [Watch the 16-second film](https://oofangoo.github.io/Meridian/Meridian.mp4) · [Download the offline edition](https://github.com/oofangoo/Meridian/releases/download/v1.0.0/Meridian.zip) · [Get the animated GLB](https://github.com/oofangoo/Meridian/releases/download/v1.0.0/Meridian.glb)
+[Explore in 3D](https://oofangoo.github.io/Meridian/) · [Watch the 16-second film](https://oofangoo.github.io/Meridian/Meridian.mp4) · [Download the offline edition](https://github.com/oofangoo/Meridian/archive/refs/heads/offline.zip) · [Get the animated GLB](https://raw.githubusercontent.com/oofangoo/Meridian/offline/Meridian.glb)
 
 [![Golden light falls across a brass orrery above a flooded observatory floor](docs/assets/first-light.webp)](https://oofangoo.github.io/Meridian/)
 
@@ -21,7 +21,7 @@ Sunlight passes through the iron ribs of a glasshouse and across a rotating map 
 
 The sliders adjust exposure, clockwork speed and rendering quality. The speaker enables procedural audio. The live viewer uses WebGL 2 with floating-point render targets. On software renderers, Auto redraws on demand. Choose Performance for continuous motion.
 
-The [offline edition](https://github.com/oofangoo/Meridian/releases/tag/v1.0.0) includes a standalone HTML viewer, four 2560 × 1440 stills, the scored film, source and an animated model. Extract the archive and open `Meridian.html`. The GLB contains the orrery and pedestal with a 144-second loop. The architecture, atmosphere, water and custom shaders run in the browser. Orbital speeds are artistic.
+The [offline edition](https://github.com/oofangoo/Meridian/tree/offline) includes a standalone HTML viewer, four 2560 × 1440 stills, the scored film, source and an animated model. Extract the archive and open `Meridian.html`. The GLB contains the orrery and pedestal with a 144-second loop. The architecture, atmosphere, water and custom shaders run in the browser. Orbital speeds are artistic.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ npm test
 npm start
 ```
 
-Open [the local viewer](http://127.0.0.1:3000/). GitHub Pages serves the checked-in `docs/` directory on `main`. Commit the updated `docs/bundle.js` with source changes.
+Open [the local viewer](http://127.0.0.1:3000/). Commit the updated `docs/bundle.js` with source changes. GitHub Pages serves the root of `gh-pages`, a snapshot of `main:docs`. The separate [offline branch](https://github.com/oofangoo/Meridian/tree/offline) holds the extracted download, including the film, model and stills.
 
 ## How the scene works
 

@@ -7,7 +7,7 @@ d=(p/'index.html').read_text()
 c=(p/'style.css').read_text()
 js=(p/'bundle.js').read_text()
 d=d.replace('<link rel="stylesheet" href="style.css">','<style>'+c+'</style>')
-d=d.replace('<a href="https://github.com/oofangoo/Meridian/releases/download/v1.0.0/Meridian.zip" download>Download project</a>','<a href="Meridian.glb" download>Save 3D model</a>')
+d=d.replace('<a href="https://github.com/oofangoo/Meridian/archive/refs/heads/offline.zip" download>Download project</a>','<a href="Meridian.glb" download>Save 3D model</a>')
 d=re.sub(r'<meta property="og:[^>]*>','',d)
 data={}
 for obj in sorted((p/'assets').iterdir()):
