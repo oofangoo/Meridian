@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151913">
+<meta name="description" content="Explore a kinetic celestial globe in a flooded glass observatory. An interactive 3D study of light, water and time.">
+<meta property="og:title" content="Meridian — The Glass Observatory">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Orbit a clockwork globe, tap the water or follow the tour from the pool to the glass roof.">
+<meta property="og:image" content="https://oofangoo.github.io/Meridian/assets/first-light.webp">
+<title>Meridian — The Glass Observatory</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23151c1d'/%3E%3Cg stroke='%23f0cf91' stroke-width='2' fill='none'%3E%3Ccircle cx='32' cy='32' r='19'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='7' transform='rotate(-31 32 32)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+<canvas id="world" aria-label="The Meridian observatory in 3D. Drag to orbit, scroll to zoom, tap water to make ripples."></canvas>
+<picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/portrait.webp"><img id="cover" src="assets/first-light.webp" alt="" fetchpriority="high"></picture>
+<div id="fade"></div>
+<div class="interface">
+ <header>
+   <div class="signature">
+     <svg aria-hidden="true" viewBox="0 0 48 48" class="emblem" fill="none" stroke="currentColor" stroke-width="1.32">
+       <circle cx="24" cy="24" r="15.85"/>
+       <ellipse cx="24" cy="24" rx="23" ry="6.4" transform="rotate(-34 24 24)"/>
+       <ellipse cx="24" cy="24" rx="7.1" ry="15.6" transform="rotate(23 24 24)" stroke-width="1.07"/>
+       <path d="M24 1v13m0 20v13M3 24h7m28 0h7" stroke-width="1.05"/>
+       <path d="M24 16q.7 7 6 8-5.3.7-6 8-.7-7.3-6-8 5.3-.9 6-8" stroke="none" fill="currentColor"/>
+       <circle cx="37" cy="14.7" r="2.2" fill="currentColor" stroke="none"/>
+     </svg><h1>Meridian</h1>
+   </div>
+   <div class="tools">
+    <button id="sound" aria-label="Enable sound" aria-pressed="false" data-tip="Enable sound" data-icon="muted"></button>
+    <button id="snapshot" aria-label="Save a photograph" data-tip="Save photograph" data-icon="camera"></button>
+    <button id="adjust" aria-label="Scene controls" data-tip="Scene controls" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel" data-icon="sliders"></button>
+    <button id="expand" aria-label="Enter fullscreen" data-tip="Full screen" data-icon="expand"></button>
+   </div>
+ </header>
+ <footer>
+  <div class="navigation">
+   <div class="caption" aria-live="polite">
+    <div class="eyebrow"><span id="number">01</span><span class="track"><span id="bar"></span></span><span>05</span></div>
+    <h2 id="location">The Orrery</h2>
+   </div>
+   <div class="arrows">
+    <button aria-label="Previous view" data-icon="left" id="prev"></button>
+    <button aria-label="Next view" data-icon="right" id="next"></button>
+   </div>
+  </div>
+  <button id="tour" aria-pressed="false"><span data-icon="play"></span><span id="tourText">Play tour</span></button>
+  <div id="weather" role="group" aria-label="Atmosphere">
+   <button aria-label="Golden hour" aria-pressed="true" data-mode="0" data-tip="Golden hour"><span data-icon="sun"></span><span>Golden hour</span></button>
+   <button aria-label="Rain" aria-pressed="false" data-mode="2" data-tip="Rain"><span data-icon="rain"></span><span>Rain</span></button>
+   <button aria-label="Moonlight" aria-pressed="false" data-mode="1" data-tip="Moonlight"><span data-icon="moon"></span><span>Moonlight</span></button>
+  </div>
+ </footer>
+ <div id="panel" role="dialog" aria-label="Scene controls" hidden>
+   <div class="panel-head"><h3>Scene controls</h3><button id="close" aria-label="Close controls" data-icon="close"></button></div>
+   <div class="line"><label for="speed">Clockwork</label><output for="speed" id="speedText">1×</output></div>
+   <input type="range" min="0" max="3" value="1" step="0.1" id="speed">
+   <div class="line"><label for="light">Exposure</label><output for="light" id="lightText">0 EV</output></div>
+   <input type="range" min="-1.5" max="1.5" value="0" step=".1" id="light">
+   <div class="line"><label for="quality">Graphics</label><select id="quality"><option value="auto">Auto</option><option value="0">Performance</option><option value="1">Balanced</option><option value="2">Ultra</option></select></div>
+   <p id="soft-note" hidden>Auto updates the view on demand on this device. For continuous motion, select Performance.</p>
+   <div class="instructions">
+   <div><span>Orbit &amp; zoom</span><span class="desktop">Drag · Scroll</span><span class="touch">Drag · Pinch</span></div>
+   <div class="desktop"><span>Look around</span><span>Right drag</span></div>
+   <div class="desktop"><span>Move · Rise or fall</span><span>W A S D · E Q</span></div>
+   <div class="desktop"><span>Change view</span><span>← &nbsp; →</span></div>
+   <div><span>Make ripples</span><span>Tap the pool</span></div>
+   <div><span>Hide controls</span><span>Double tap</span></div>
+   </div>
+   <button id="restore"><span data-icon="reset"></span>Reset scene</button>
+   <div id="downloads"><a href="Meridian.mp4" target="_blank" rel="noopener">Watch film</a><a href="https://github.com/oofangoo/Meridian/releases/download/v1.0.0/Meridian.zip" download>Download project</a></div>
+ </div>
+</div>
+<div id="status" role="status"></div>
+<div id="busy" aria-label="Preparing 3D view"></div>
+<div id="unavailable" hidden><p>Live rendering needs WebGL 2 and hardware acceleration.</p><a href="Meridian.mp4">Watch the film</a></div>
+<noscript>Enable JavaScript to explore the observatory in 3D.</noscript>
+</main>
+<script type="module" src="bundle.js"></script>
+</body></html>
