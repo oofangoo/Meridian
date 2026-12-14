@@ -2,19 +2,12 @@ import { engine } from './engine.js'
 import { icon } from './icons.js'
 import { Ambience } from './audio.js'
 import { MathUtils } from 'three'
+import { initialShot, labels, views } from './presets.js'
 
 const $ = (id) => document.getElementById(id)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const { hypot, atan2, cos, sin, PI, max, min } = Math,
   { clamp, lerp } = MathUtils
-const views = [
-  ['The Orrery', 2.4, 1.5, 14.45, 3.37, 51],
-  ['Water Garden', -3.63, 0.71, 8.62, 2.41, 64],
-  ['The Atlas', -4.45, 5.71, 4.64, 4.91, 43],
-  ['West Gallery', -5.05, 3.62, -10.5, 4.48, 55],
-  ['Upper Vault', 4.47, 11.3, -3.51, 3.66, 58],
-]
-const labels = ['Golden hour', 'Moonlight', 'Rain']
 const canvas = $('world'),
   panel = $('panel'),
   busy = $('busy')
@@ -23,11 +16,10 @@ const preset = (i) => {
   const [, x, y, z, focus, fov] = views[i]
   return { a: atan2(x, z), r: hypot(x, z), y, focus, fov, yaw: 0, pitch: 0 }
 }
-let current = 0,
-  mood = 0,
-  playing = false,
+let { current, mood } = initialShot(window.location.search)
+let playing = false,
   transition = null,
-  pose = preset(0),
+  pose = preset(current),
   app = null
 let dirty = true,
   isMuted = true,
@@ -494,6 +486,8 @@ canvas.addEventListener('webglcontextlost', (e) => {
   fallback()
 })
 canvas.addEventListener('webglcontextrestored', () => location.reload())
+if (current) labelView(current)
+if (mood) setMode(mood)
 try {
   app = await engine(canvas)
   $('soft-note').hidden = !app.software
